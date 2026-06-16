@@ -355,13 +355,12 @@ void GxEPD2_310_GDEQ031T10::_Update_Full()
 {
   if (!useBetaRefreshWorkaround && useFastFullUpdate)
   {
-    _writeCommand(0xE0);
-    _writeData(0x02);
-
-    _writeCommand(0xE5);
-    _writeData(0x5A);
+    _writeCommand(0xE0); // Cascade Setting (CCSET)
+    _writeData(0x02);    // TSFIX
+    _writeCommand(0xE5); // Force Temperature (TSSET)
+    _writeData(0x5A);    // 90, 1015000us
+    //_writeData(0x6E);    // 110, 1542001
   }
-
   _writeCommand(0x50);
   _writeData(useBetaRefreshWorkaround ? 0xD7 : 0x97);
 
@@ -375,13 +374,11 @@ void GxEPD2_310_GDEQ031T10::_Update_Part()
 {
   if (!useBetaRefreshWorkaround && hasFastPartialUpdate)
   {
-    _writeCommand(0xE0);
-    _writeData(0x02);
-
-    _writeCommand(0xE5);
-    _writeData(0x79);
+    _writeCommand(0xE0); // Cascade Setting (CCSET)
+    _writeData(0x02);    // TSFIX
+    _writeCommand(0xE5); // Force Temperature (TSSET)
+    _writeData(0x79);    // 121
   }
-
   _writeCommand(0x50);
   _writeData(0xD7);
   _PowerOn();
