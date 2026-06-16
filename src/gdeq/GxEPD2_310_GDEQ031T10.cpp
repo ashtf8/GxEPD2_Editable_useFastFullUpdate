@@ -353,8 +353,18 @@ void GxEPD2_310_GDEQ031T10::_InitDisplay()
 
 void GxEPD2_310_GDEQ031T10::_Update_Full()
 {
+  if (!useBetaRefreshWorkaround && useFastFullUpdate)
+  {
+    _writeCommand(0xE0);
+    _writeData(0x02);
+
+    _writeCommand(0xE5);
+    _writeData(0x5A);
+  }
+
   _writeCommand(0x50);
-  _writeData(0xD7);
+  _writeData(useBetaRefreshWorkaround ? 0xD7 : 0x97);
+
   _PowerOn();
   _writeCommand(0x12); //display refresh
   _waitWhileBusy("_Update_Full", full_refresh_time);
@@ -363,6 +373,15 @@ void GxEPD2_310_GDEQ031T10::_Update_Full()
 
 void GxEPD2_310_GDEQ031T10::_Update_Part()
 {
+  if (!useBetaRefreshWorkaround && hasFastPartialUpdate)
+  {
+    _writeCommand(0xE0);
+    _writeData(0x02);
+
+    _writeCommand(0xE5);
+    _writeData(0x79);
+  }
+
   _writeCommand(0x50);
   _writeData(0xD7);
   _PowerOn();
